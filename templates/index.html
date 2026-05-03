@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Mandi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .mandi-card { border-radius: 15px; border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .header { background: #28a745; color: white; padding: 20px; border-radius: 0 0 20px 20px; }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <h2>🌾 Digital Mandi Portal</h2>
+        <p>Latest Rates - Bhagalpur & Banka</p>
+    </div>
+
+    <div class="container mt-4">
+        <div class="card mandi-card p-3">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Crop</th>
+                        <th>Price</th>
+                        <th>Mandi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rate in rates %}
+                    <tr>
+                        <td><strong>{{ rate.crop_name }}</strong></td>
+                        <td class="text-success">{{ rate.price }}</td>
+                        <td><small>{{ rate.mandi_name }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+                          </html>
+                          
